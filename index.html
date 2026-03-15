@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statistics Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #111827;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-solid: #ffffff;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --heading: #ffffff;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: rgba(255, 255, 255, 0.12);
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(129, 140, 248, 0.18), transparent 24%),
+        linear-gradient(180deg, #020617 0%, #0b1120 100%);
+      color: var(--text);
+    }
+
+    .container {
+      width: min(92%, 1100px);
+      margin: auto;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(2, 6, 23, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--heading);
+      letter-spacing: 0.4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 90px 0 70px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-card,
+    .card {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card {
+      padding: 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.05;
+      color: var(--heading);
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 700px;
+    }
+
+    .hero-buttons {
+      margin-top: 26px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #08111f;
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .profile-box {
+      padding: 28px;
+      text-align: center;
+    }
+
+   .avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+    .profile-box h2 {
+      color: var(--heading);
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .profile-box p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .mini-stats {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      text-align: left;
+    }
+
+    .mini-stat {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .mini-stat strong {
+      display: block;
+      color: var(--heading);
+      margin-bottom: 4px;
+    }
+
+    section {
+      padding: 26px 0 34px;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      color: var(--heading);
+      margin-bottom: 18px;
+    }
+
+    .section-subtext {
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 760px;
+    }
+
+    .card {
+      padding: 26px;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .skill-card,
+    .project-card,
+    .strength-card,
+    .tool-card {
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: var(--shadow);
+    }
+
+    .skill-card h3,
+    .project-card h3,
+    .strength-card h3,
+    .tool-card h3,
+    .card h3 {
+      color: var(--heading);
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+    }
+
+    .skill-card p,
+    .project-card p,
+    .strength-card p,
+    .tool-card p,
+    .card p,
+    .card li {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: #dbeafe;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(147, 197, 253, 0.18);
+    }
+
+    ul {
+      padding-left: 18px;
+      margin-top: 10px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .timeline-item .meta {
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .contact-card {
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .contact-card a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .contact-card a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      padding: 36px 0 50px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav .container {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <div class="logo">Portfolio</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-card">
+        <span class="eyebrow">Mathematics • Computer Science • Statistics</span>
+        <h1>BRUNO MUSAMALI</h1>
+        <p>
+          Mathematics and Computer Science graduate with a specialization in Statistics. I focus on data analysis, statistical modeling, research support, and AI data annotation, using structured thinking to turn data into clear and useful insights.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#projects">View Projects</a>
+          <a class="btn btn-secondary" href="#contact">Contact Me</a>
+          <a class="btn btn-secondary" href="c:\Users\Administrator\Desktop\Bruno Documents\Bruno_Musamali_IT_Specialist_CV.pdf" target="_blank">Download CV</a>
+        </div>
+      </div>
+
+      <div class="hero-card profile-box">
+      <div class="avatar">BM</div>
+        <h2>Bruno Musamali</h2>
+        <p>Statistics Specialist | Data Analysis | Research Support</p>
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <strong>Degree</strong>
+            <span>BSc Mathematics &amp; Computer Science</span>
+          </div>
+          <div class="mini-stat">
+            <strong>Focus</strong>
+            <span>Statistics</span>
+          </div>
+          <div class="mini-stat">
+            <strong>Tools</strong>
+            <span>Python, SQL, JavaScript, Excel</span>
+          </div>
+          <div class="mini-stat">
+            <strong>Interest</strong>
+            <span>Data, AI, Research</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtext">
+        I have an academic foundation in Mathematics and Computer Science, with specialized training in Statistics. My work combines analytical reasoning, quantitative methods, and practical computing skills to solve data-related problems. I am interested in opportunities involving data analysis, statistical interpretation, AI data annotation, and research work that requires accuracy, consistency, and critical thinking.
+      </p>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <div class="card">
+        <h3>Bachelor’s Degree in Mathematics and Computer Science</h3>
+        <p><strong>Specialization:</strong> Statistics</p>
+        <ul>
+          <li>Probability</li>
+          <li>Statistical Modeling</li>
+          <li>Linear Algebra</li>
+          <li>Data Analysis</li>
+          <li>Machine Learning Basics</li>
+          <li>Algorithms</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Core Skills</h2>
+      <div class="grid">
+        <div class="skill-card">
+          <h3>Statistical Analysis</h3>
+          <p>Applying statistical methods to summarize data, test hypotheses, and support decision-making.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Data Analysis</h3>
+          <p>Cleaning, exploring, and interpreting datasets to identify patterns, trends, and insights.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Statistical Modeling</h3>
+          <p>Using probability and modeling techniques to understand relationships within structured data.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Python for Data Work</h3>
+          <p>Using Python libraries for analysis, preprocessing, and visualization of data.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Excel &amp; Visualization</h3>
+          <p>Creating summaries, charts, and reports that communicate findings clearly.</p>
+        </div>
+        <div class="skill-card">
+          <h3>SQL Basics</h3>
+          <p>Writing simple queries to retrieve, filter, and organize data efficiently.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Tools &amp; Technologies</h2>
+      <div class="grid">
+        <div class="tool-card"><h3>Python</h3><p>NumPy, Pandas, Matplotlib</p></div>
+        <div class="tool-card"><h3>R</h3><p>Basic statistical computing and analysis</p></div>
+        <div class="tool-card"><h3>Excel / Google Sheets</h3><p>Data organization, formulas, charts, and summaries</p></div>
+        <div class="tool-card"><h3>SQL</h3><p>Basic querying for structured data tasks</p></div>
+        <div class="tool-card"><h3>Jupyter Notebook</h3><p>Interactive analysis and reporting environment</p></div>
+        <div class="tool-card"><h3>Data Visualization</h3><p>Clear charting and insight presentation</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtext">Some of my recent work in data analysis and statistical modeling.</p>
+      <div class="grid">
+        <div class="project-card">
+          <h3>Statistical Analysis of a Public Dataset</h3>
+          <p>Performed exploratory data analysis on a public dataset to identify trends, central tendencies, and variable relationships using summary statistics and visual interpretation.</p>
+          <div class="tag-row">
+            <span class="tag">Statistics</span>
+            <span class="tag">EDA</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <h3>Predictive Modeling with Regression</h3>
+          <p>Built a regression model to estimate outcomes from structured data and evaluated performance using suitable metrics to understand predictive accuracy and reliability.</p>
+          <div class="tag-row">
+            <span class="tag">Regression</span>
+            <span class="tag">Modeling</span>
+            <span class="tag">Analysis</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <h3>Data Visualization Dashboard</h3>
+          <p>Designed a simple dashboard to present trends and findings in a visual format that supports quick understanding and better communication of results.</p>
+          <div class="tag-row">
+            <span class="tag">Dashboard</span>
+            <span class="tag">Charts</span>
+            <span class="tag">Reporting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Experience &amp; Practical Work</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="meta">Freelance / Independent Work</div>
+          <h3>AI Data Annotation and Quality Review</h3>
+          <p>Worked on data labeling, response evaluation, and quality-checking tasks that required attention to detail, consistency, and adherence to structured guidelines.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="meta">Practice Projects</div>
+          <h3>Independent Data Analysis Work</h3>
+          <p>Completed self-directed projects involving dataset cleaning, descriptive analysis, basic modeling, and visual presentation of findings to strengthen practical statistical skills.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="meta">Research Support</div>
+          <h3>Analytical and Quantitative Support</h3>
+          <p>Applied mathematical and statistical reasoning to interpret data, summarize observations, and contribute to structured research-oriented tasks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Strengths</h2>
+      <div class="grid">
+        <div class="strength-card"><h3>Analytical Thinking</h3><p>Strong ability to break down problems and evaluate them logically.</p></div>
+        <div class="strength-card"><h3>Data Interpretation</h3><p>Comfortable identifying patterns and explaining findings clearly.</p></div>
+        <div class="strength-card"><h3>Mathematical Modeling</h3><p>Applies quantitative thinking to real-world data situations.</p></div>
+        <div class="strength-card"><h3>Attention to Detail</h3><p>Maintains accuracy, consistency, and structure in technical work.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Email</h3>
+          <p><a href="mailto:brunomusamali@gmail.com">brunomusamali@gmail.com</a></p>
+        </div>
+        <div class="contact-card">
+          <h3>LinkedIn</h3>
+          <p><a href="https://linkedin.com/in/bruno-musamali-2950a0354" target="_blank">linkedin.com/in/bruno-musamali-2950a0354</a></p>
+        </div>
+        <div class="contact-card">
+          <h3>GitHub</h3>
+          <p><a href="https://github.com/bruno-musamali" target="_blank">https://github.com/bruno-musamali</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Bruno Musamali • Portfolio Website • Built for GitHub Pages</p>
+    </div>
+  </footer>
+</body>
+</html>
